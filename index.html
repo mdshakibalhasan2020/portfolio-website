@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sakib Al Hasan · Software Engineer</title>
+  <meta name="description" content="Sakib Al Hasan — Frontend (React Native) and Backend (Node.js/Express) engineer. Redux, Redux Toolkit, MySQL, MongoDB, API (Postman/Swagger), Git/GitHub." />
+  <meta property="og:title" content="Sakib Al Hasan · Software Engineer" />
+  <meta property="og:description" content="Frontend (React Native), Backend (Node/Express), Databases (MySQL/MongoDB), API testing (Postman/Swagger)." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;           
+      --panel: #0f172a;        
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --brand: #0ea5e9;        
+      --brand-2: #22d3ee;      
+      --ok: #10b981;
+      --warning: #f59e0b;
+      --ring: rgba(34,211,238,.45);
+      --card: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      --shadow: 0 15px 45px rgba(2,8,23,.45);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7fafc;
+        --panel: #ffffff;
+        --muted: #64748b;
+        --text: #0f172a;
+        --card: linear-gradient(180deg, rgba(2,8,23,.04), rgba(2,8,23,.02));
+        --shadow: 0 12px 32px rgba(2,8,23,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 10% -10%, rgba(34,211,238,.12), transparent),
+                  radial-gradient(1000px 600px at 110% 10%, rgba(14,165,233,.12), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px;}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter:saturate(160%) blur(8px);
+      background:linear-gradient(180deg, rgba(2,8,23,.65), rgba(2,8,23,.35));
+      border-bottom:1px solid rgba(148,163,184,.12);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--brand),var(--brand-2));box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+    .nav a{color:var(--text);text-decoration:none;opacity:.85}
+    .nav a:hover{opacity:1}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(148,163,184,.25);padding:10px 14px;border-radius:12px;
+         background:var(--panel); box-shadow:var(--shadow); text-decoration:none; color:var(--text); font-weight:600}
+    .btn:hover{border-color:rgba(34,211,238,.55); box-shadow:0 8px 28px rgba(14,165,233,.25)}
+    .btn .ic{width:18px;height:18px}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center; padding:38px 0}
+    .title{font-size:clamp(18px, 2.8vw, 45px); line-height:1.08; margin:10px 0}
+    .title strong{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:clamp(16px, 1.6vw, 20px); opacity:.9}
+    .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(148,163,184,.25); background:var(--card); font-weight:600; font-size:14px}
+
+    .panel{background:var(--panel);border:1px solid rgba(148,163,184,.15); border-radius:20px; box-shadow:var(--shadow)}
+    .panel .inner{padding:22px}
+
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+    .card{position:relative; overflow:hidden; border-radius:18px; border:1px solid rgba(148,163,184,.18); background:var(--card)}
+    .card .body{padding:18px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0 0 10px;color:var(--muted)}
+    .badge{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:6px 10px; border-radius:999px; border:1px solid rgba(148,163,184,.25); display:inline-block}
+
+    .section{margin:18px 0 34px}
+    .section h2{font-size:22px; margin:0 0 10px}
+
+    .footer{opacity:.7; font-size:14px; padding:24px 0}
+
+    .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+    @media (max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{padding:18px; border-radius:16px; border:1px solid rgba(148,163,184,.18); background:var(--card); text-align:center}
+    .kpi .n{font-size:26px; font-weight:800}
+    .kpi .t{font-size:12px; text-transform:uppercase; letter-spacing:.08em; opacity:.8}
+
+    .switch{position:relative; display:inline-flex; align-items:center; gap:8px; cursor:pointer}
+    .switch input{appearance:none;width:40px;height:24px;border-radius:999px;background:rgba(148,163,184,.4);position:relative;outline:none;border:none}
+    .switch input::after{content:""; position:absolute; top:3px; left:3px; width:18px;height:18px;border-radius:50%; background:white; transition:.2s}
+    .switch input:checked{background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+    .switch input:checked::after{left:19px}
+
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Key hover/entrance animation */
+    .float-in{opacity:0; transform:translateY(8px); animation:in .6s ease forwards;}
+    .float-in.d2{animation-delay:.08s}
+    .float-in.d3{animation-delay:.16s}
+    .float-in.d4{animation-delay:.24s}
+    @keyframes in{to{opacity:1; transform:none}}
+
+    /* Links */
+    .link{color:var(--brand); text-decoration:none; font-weight:600}
+    .link:hover{opacity:.9}
+
+    /* Simple tooltip */
+    .tip{position:relative}
+    .tip:hover .tiptext{opacity:1; transform:translate(-50%, -8px)}
+    .tiptext{position:absolute; left:50%; bottom:140%; transform:translate(-50%,-2px); opacity:0; transition:.2s; pointer-events:none; white-space:nowrap; background:var(--panel); border:1px solid rgba(148,163,184,.25); padding:6px 8px; border-radius:8px; font-size:12px}
+
+    /* Contact form */
+    form{display:grid; gap:12px}
+    input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(148,163,184,.3); background:transparent; color:var(--text)}
+    input:focus, textarea:focus{outline:none; box-shadow:0 0 0 4px var(--ring); border-color:transparent}
+    textarea{min-height:120px; resize:vertical}
+    .btn.primary{background:linear-gradient(90deg,var(--brand),var(--brand-2)); border:none}
+
+    /* Project cover placeholder */
+    .cover{height:160px; background:radial-gradient(200px 80px at 20% 20%, rgba(34,211,238,.35), transparent),
+                         radial-gradient(300px 120px at 80% 60%, rgba(14,165,233,.35), transparent),
+                         #0b1220; border-bottom:1px solid rgba(148,163,184,.18)}
+    @media (prefers-color-scheme: light){.cover{background:radial-gradient(200px 80px at 20% 20%, rgba(34,211,238,.2), transparent), radial-gradient(300px 120px at 80% 60%, rgba(14,165,233,.2), transparent), #eef2ff}}
+
+    /* Accessibility focus ring for links/buttons */
+    a:focus-visible, button:focus-visible{outline:none; box-shadow:0 0 0 4px var(--ring); border-radius:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>Sakib Al Hasan</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <label class="switch tip" aria-label="Toggle theme">
+          <input id="themeToggle" type="checkbox" />
+          <span class="tiptext" id="tiptext">Light</span>
+        </label>
+        <a class="btn" href="asset/SAKIB RESUME.pdf" id="downloadCV">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="float-in">
+        <h1 class="title">Building delightful mobile apps & scalable APIs.<br /><strong>Frontend: React Native + Redux/Saga/Toolkit</strong><br />Backend: Node.js & Express · MySQL · MongoDB</h1>
+        <p class="lead">I’m a software engineer focused on product impact and code quality. I test APIs with Postman/Swagger and ship clean, version‑controlled code with Git/GitHub.</p>
+        <div class="meta">
+          <span class="chip">React Native</span>
+          <span class="chip">Redux & Redux Toolkit</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Express.js</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">Postman</span>
+          <span class="chip">Swagger</span>
+          <span class="chip">Git/GitHub</span>
+        </div>
+      </div>
+      <aside class="panel float-in d2" aria-label="Quick stats">
+        <div class="inner">
+          <div class="kpis">
+            <div class="kpi"><div class="n" id="kpiProjects">12</div><div class="t">Projects</div></div>
+            <div class="kpi"><div class="n" id="kpiApps">7</div><div class="t">Mobile Apps</div></div>
+            <div class="kpi"><div class="n" id="kpiAPIs">15</div><div class="t">API Endpoints</div></div>
+            <div class="kpi"><div class="n" id="kpiTests">120+</div><div class="t">Tests</div></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- <section id="skills" class="section">
+      <h2>Core Skills</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="cover" role="presentation"></div>
+          <div class="body">
+            <span class="badge">Frontend · Mobile</span>
+            <h3>React Native · Redux Toolkit</h3>
+            <p>Production‑ready UI, native modules, navigation, offline‑first, and performant lists. State normalized with RTK and RTK Query.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cover" role="presentation"></div>
+          <div class="body">
+            <span class="badge">Backend</span>
+            <h3>Node.js · Express</h3>
+            <p>RESTful APIs, authentication, rate limiting, input validation, error handling, and logging with structured middleware.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cover" role="presentation"></div>
+          <div class="body">
+            <span class="badge">Data & Quality</span>
+            <h3>MySQL · MongoDB · API testing</h3>
+            <p>Entity design, indexing, query optimization. API collections in Postman and OpenAPI docs via Swagger.</p>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <section id="skills" class="section">
+  <h2>Core Skills</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <img class="cover" src="./asset/cover-react-native.png" alt="Node.js logo" style="width: 390px; height: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);"  />
+      <div class="body">
+        <span class="badge">Frontend · Mobile</span>
+        <h3>React Native · Redux Toolkit</h3>
+        <p>Production-ready UI, native modules, navigation, offline-first, and performant lists. State normalized with RTK and RTK Query.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img class="cover" src="./asset/nodejs.png" alt="Node.js logo" style="width: 390px; height: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);"  />
+      <div class="body">
+        <span class="badge">Backend</span>
+        <h3>Node.js · Express</h3>
+        <p>RESTful APIs, authentication, rate limiting, input validation, error handling, and logging with structured middleware.</p>
+      </div>
+    </div>
+    <div class="card">
+      <img class="cover" src="./asset/databases-zeenea.jpg" alt="Node.js logo" style="width: 390px; height: 200px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);"  />
+      <div class="body">
+        <span class="badge">Data & Quality</span>
+        <h3>MySQL · MongoDB · API testing</h3>
+        <p>Entity design, indexing, query optimization. API collections in Postman and OpenAPI docs via Swagger.</p>
+      </div>
+    </div>
+  </div>
+</section>
+    
+    <section id="projects" class="section">
+      <h2>Selected Projects</h2>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="cover" role="img" aria-label="E‑commerce mobile app cover"></div>
+          <div class="body">
+            <span class="badge">React Native · RTK</span>
+            <h3>Mobile E‑commerce App</h3>
+            <p>End‑to‑end shopping experience with cart, deals, and COD flow. Optimistic updates and persistent state.</p>
+            <a class="link" href="#">View case study →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover" role="img" aria-label="Node/Express API cover"></div>
+          <div class="body">
+            <span class="badge">Node · Express · MongoDB</span>
+            <h3>Orders & Inventory API</h3>
+            <p>Order lifecycle with stock decrement, CSV exports for admin, and Swagger docs.</p>
+            <a class="link" href="https://web.postman.co/workspace/Test~39a2330d-3606-4f90-8e82-605267000023/collection/24311773-47a74ad8-81e0-4349-b1b9-892d2f47fbba?action=share&source=copy-link&creator=24311773">Explore API docs →</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover" role="img" aria-label="Dashboard cover"></div>
+          <div class="body">
+            <span class="badge">MySQL · Analytics</span>
+            <h3>Admin Analytics Dashboard</h3>
+            <p>Role‑based dashboard showing sales, cohorts, and product performance with exportable reports.</p>
+            <a class="link" href="https://github.com/mdshakibalhasan2020/RoleBaseAuthentication">See dashboard →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <h2>Experience Highlights</h2>
+      <div class="grid cols-2">
+        <div class="panel">
+          <div class="inner">
+            <h3 style="margin-top:0">Software Engineer — Frontend/Backend</h3>
+            <ul>
+              <li>Shipped React Native apps with Redux Toolkit & RTK Query, achieving smooth UX and crash‑free sessions.</li>
+              <li>Designed Express APIs with JWT auth, rate limiting, and OpenAPI (Swagger) documentation.</li>
+              <li>Modeled data in MySQL and MongoDB with indexes to speed up critical queries.</li>
+              <li>Set up CI flows using Git/GitHub with code reviews and conventional commits.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="inner">
+            <h3 style="margin-top:0">What I’m great at</h3>
+            <ul>
+              <li>Turning product ideas into polished mobile experiences.</li>
+              <li>Owning features end‑to‑end: schema, API, state, UI, and testing.</li>
+              <li>Clear communication with designers, PMs, and backend teams.</li>
+              <li>Documentation that future‑you will actually thank you for.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Get in touch</h2>
+      <div class="grid cols-2">
+        <div class="panel">
+          <div class="inner">
+            <form id="contactForm" novalidate>
+              <label class="sr-only" for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+              <label class="sr-only" for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              <label class="sr-only" for="msg">Message</label>
+              <textarea id="msg" name="message" placeholder="Tell me about your project or role…" required></textarea>
+              <button class="btn primary" type="submit">Send Message</button>
+              <p id="formNote" class="sr-only" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="inner">
+            <h3 style="margin-top:0">Prefer email?</h3>
+            <p><strong>Email:</strong> <span id="emailText">mdshakibal91@gmail.com</span>
+              <button class="btn" id="copyEmail" type="button">Copy</button>
+            </p>
+            <p><strong>Phone No:</strong> <span id="emailText">01740343486 , 017689883027</span>
+              
+            </p>
+            
+            <p><strong>Location:</strong> Dhaka, Bangladesh · Open to remote/hybrid</p>
+            <p>
+                <a class="btn" href="https://leetcode.com/u/shakib175/" aria-label="Twitter profile">Leetcode</a>
+              <a class="btn" href="https://github.com/mdshakibalhasan2020" aria-label="GitHub profile">GitHub</a>
+              <a class="btn" href="https://www.linkedin.com/in/md-shakib-al-hasan-a4921b1ab/" aria-label="LinkedIn profile">LinkedIn</a>
+              
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span>© <span id="year"></span> Sakib Al Hasan</span>
+        <span style="opacity:.75">Portfolio • Built with HTML/CSS/JS</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple fake counters (for a tiny delight)
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    function countUp(id, end, dur=1200){
+      const el = document.getElementById(id); if(!el) return;
+      const s = performance.now();
+      const start = 0;
+      function f(now){
+        const p = Math.min(1, (now - s)/dur);
+        const val = Math.floor(start + (end - start) * easeOut(p));
+        el.textContent = val.toLocaleString();
+        if(p < 1) requestAnimationFrame(f);
+      }
+      requestAnimationFrame(f);
+    }
+    countUp('kpiProjects', 12);
+    countUp('kpiApps', 7);
+    countUp('kpiAPIs', 15);
+
+    // Theme toggle (respects system, persists preference)
+    const toggle = document.getElementById('themeToggle');
+    const tip = document.getElementById('tiptext');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const saved = localStorage.getItem('theme');
+    function setTheme(light){
+      if(light){
+        document.documentElement.style.setProperty('--bg', '#f7fafc');
+        document.documentElement.style.setProperty('--panel', '#ffffff');
+        document.documentElement.style.setProperty('--muted', '#64748b');
+        document.documentElement.style.setProperty('--text', '#0f172a');
+        document.documentElement.style.setProperty('--card', 'linear-gradient(180deg, rgba(2,8,23,.04), rgba(2,8,23,.02))');
+        document.documentElement.style.setProperty('--shadow', '0 12px 32px rgba(2,8,23,.08)');
+        tip.textContent = 'Dark';
+      } else {
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--panel');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.removeProperty('--text');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--shadow');
+        tip.textContent = 'Light';
+      }
+    }
+    setTheme(saved ? saved === 'light' : prefersLight);
+    toggle.checked = saved ? saved === 'light' : prefersLight;
+    toggle.addEventListener('change', e => {
+      const light = e.target.checked; setTheme(light);
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    });
+
+    // Contact form (client‑side only demo)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name');
+      const email = data.get('email');
+      const msg = data.get('message');
+      if(!name || !email || !msg){
+        alert('Please fill in all fields.');
+        return;
+      }
+      // In production, send to your backend here
+      alert('Thanks, ' + name + '! Your message has been received.');
+      form.reset();
+    });
+
+    // Copy email
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      const email = document.getElementById('emailText').textContent;
+      try { await navigator.clipboard.writeText(email); alert('Email copied to clipboard'); } catch {}
+    });
+
+    // Download resume (placeholder PDF generated on the fly)
+    document.getElementById('downloadCV').addEventListener('click', async (e) => {
+  e.preventDefault();
+
+  // Fetch your actual PDF file from /asset/
+  const response = await fetch('asset/SAKIB RESUME.pdf');
+  const blob = await response.blob();
+
+  // Create a download link dynamically
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'SAKIB RESUME.pdf'; // filename for download
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  // Cleanup
+  URL.revokeObjectURL(url);
+});
+</script>
+
+  <!-- Structured data for better recruiter previews -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sakib Al Hasan",
+    "jobTitle": "Software Engineer",
+    "url": "",
+    "sameAs": [],
+    "skill": [
+      "React Native", "Redux", "Redux Toolkit",
+      "Node.js", "Express.js",
+      "MySQL", "MongoDB",
+      "API Testing (Postman)", "OpenAPI/Swagger",
+      "Git", "GitHub"
+    ],
+    "worksFor": {"@type":"Organization","name":"Open to opportunities"}
+  }
+  </script>
+</body>
+</html>
